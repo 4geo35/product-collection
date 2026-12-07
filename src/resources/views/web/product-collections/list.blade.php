@@ -1,8 +1,11 @@
 @php
     $productCollections = \GIS\ProductCollection\Facades\ProductCollectionActions::getItemListByCollections($product)
 @endphp
-<x-tt::tabs.content name="collections">
-    <x-slot name="title">Рекомендуемые</x-slot>
+<div class="space-y-indent"
+     x-data
+     x-ref="collectionsCoverBlock"
+     x-on:move-to-collections.window="$refs.collectionsCoverBlock.scrollIntoView({ behavior: 'smooth' })">
+    <x-tt::h3>Рекомендуемые</x-tt::h3>
 
     <div class="flex flex-col gap-y-indent">
         @foreach($productCollections as $collection)
@@ -17,4 +20,4 @@
             </div>
         @endforeach
     </div>
-</x-tt::tabs.content>
+</div>

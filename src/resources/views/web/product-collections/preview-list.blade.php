@@ -12,9 +12,9 @@
     @if ($count > config("product-collection.previewItemCount"))
         <div x-data>
             <button type="button"
-                    @click="$dispatch('tab-collections', {}, { window: true })"
-                    class="text-sm leading-tight font-medium text-primary hover:text-primary-hover border-b border-primary hover:border-primary-hover cursor-pointer flex items-center space-x-indent-half">
-                <span>Показать еще</span> <x-tt::ico.arrow-right />
+                    @click="$dispatch('move-to-collections', {}, { window: true })"
+                    class="btn btn-sm space-x-indent-half text-body border-stroke bg-white hover:bg-stroke/10 transition-colors">
+                <span>Все рекомендации</span> <x-tt::ico.arrow-right />
             </button>
         </div>
     @endif
